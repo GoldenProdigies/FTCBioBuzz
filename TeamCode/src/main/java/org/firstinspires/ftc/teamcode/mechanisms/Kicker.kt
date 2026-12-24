@@ -14,6 +14,7 @@ class Kicker : Mechanism {
 
     init {
         kickerMotor.direction = NextMotor.Direction.FORWARD
+        kickerMotor.zeroPowerBehavior = NextMotor.ZeroPowerBehavior.BRAKE
     }
 
     fun intake(): Command = Command.build()
@@ -24,6 +25,11 @@ class Kicker : Mechanism {
     fun outtake(): Command = Command.build()
         .setStart { kickerMotor.throttle = -1.0 }
         .setEnd {_ -> kickerMotor.throttle = 0.0}
+        .requiring(this)
+
+    fun slowOuttake(): Command = Command.build()
+        .setStart { kickerMotor.throttle = -0.1}
+        .setEnd { kickerMotor.throttle =  0.0}
         .requiring(this)
 
     fun stop(): Command = instant { kickerMotor.throttle = 0.0 }

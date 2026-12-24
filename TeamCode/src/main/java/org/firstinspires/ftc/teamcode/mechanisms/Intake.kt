@@ -14,6 +14,7 @@ class Intake : Mechanism{
 
     init {
         intakeMotor.direction = NextMotor.Direction.REVERSE
+        intakeMotor.zeroPowerBehavior = NextMotor.ZeroPowerBehavior.BRAKE
     }
 
     fun intake(): Command = Command.build()

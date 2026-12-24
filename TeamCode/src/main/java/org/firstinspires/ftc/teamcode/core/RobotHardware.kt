@@ -9,9 +9,10 @@ enum class RobotHardware(val deviceName: String) {
     S_ARM("arm"), // port 1
     M_INTAKE("intake"), // port 1
 
-    M_KICKER("kicker"), // port 3
+    M_KICKER("kicker"),              // port 3
 
     M_TURRET("turret"), // port 2
+    L_LIMELIGHT("limelight"),
     M_SHOOTER("shooter"), // port 0
 
     S_LED("led"), // port 0

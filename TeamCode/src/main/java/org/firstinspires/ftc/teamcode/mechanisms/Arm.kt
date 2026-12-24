@@ -18,9 +18,9 @@ class Arm  : Mechanism{
     }
 
     fun engage(): Command = Command.build()
-        .setStart { armServo.position = 0.4 }
-        .setEnd {_ -> armServo.position = 0.0}
+        .setStart { armServo.position = 0.45 }
+        .setEnd {_ -> armServo.position = 0.03}
         .requiring(this)
 
-    fun disengage(): Command = instant { armServo.position = 0.0 }
+    fun disengage(): Command = instant { armServo.position = 0.02 }
 }
